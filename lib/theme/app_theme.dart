@@ -51,7 +51,6 @@ class AppTheme {
         primary: AppColors.primaryPurple,
         secondary: AppColors.primaryPink,
         surface: AppColors.surface,
-        background: AppColors.background,
       ),
       appBarTheme: const AppBarTheme(
         backgroundColor: Colors.transparent,

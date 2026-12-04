@@ -75,7 +75,7 @@ class _VideoLessonScreenState extends State<VideoLessonScreen> {
                       gradient: const LinearGradient(
                         colors: [
                           AppColors.primaryPurple,
-                          AppColors.primaryPink
+                          AppColors.primaryPink,
                         ],
                       ),
                       borderRadius: BorderRadius.circular(12),
@@ -112,7 +112,9 @@ class _VideoLessonScreenState extends State<VideoLessonScreen> {
                 decoration: BoxDecoration(
                   color: AppColors.surface,
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: Colors.white.withOpacity(0.08)),
+                  border: Border.all(
+                    color: Colors.white.withValues(alpha: 0.08),
+                  ),
                 ),
                 child: Text(
                   currentModule.summaryText,
@@ -176,8 +178,10 @@ class _VideoLessonScreenState extends State<VideoLessonScreen> {
             children: [
               // Top Bar Navigation Header
               Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 12,
+                ),
                 child: Row(
                   children: [
                     IconButton(
@@ -212,142 +216,188 @@ class _VideoLessonScreenState extends State<VideoLessonScreen> {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(24),
                   color: Colors.black,
-                  image: const DecorationImage(
-                    image: NetworkImage(
-                      'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop',
-                    ),
-                    fit: BoxFit.cover,
-                    opacity: 0.6,
-                  ),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.purple.withOpacity(0.2),
+                      color: Colors.purple.withValues(alpha: 0.2),
                       blurRadius: 20,
                       offset: const Offset(0, 8),
                     ),
                   ],
                 ),
-                child: Stack(
-                  children: [
-                    // Video Controls Overlay
-                    Center(
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          IconButton(
-                            onPressed: () {
-                              setState(() {
-                                currentPosition =
-                                    (currentPosition - 10).clamp(0, totalDuration);
-                              });
-                            },
-                            icon: const Icon(
-                              CupertinoIcons.gobackward_10,
-                              color: Colors.white,
-                              size: 32,
-                            ),
-                          ),
-                          const SizedBox(width: 24),
-                          GestureDetector(
-                            onTap: () {
-                              setState(() {
-                                isPlaying = !isPlaying;
-                              });
-                            },
-                            child: Container(
-                              padding: const EdgeInsets.all(16),
-                              decoration: const BoxDecoration(
-                                color: Colors.white,
-                                shape: BoxShape.circle,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(24),
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      Image.network(
+                        'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop',
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) =>
+                            const DecoratedBox(
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  colors: [
+                                    AppColors.surface,
+                                    AppColors.cardDark,
+                                  ],
+                                  begin: Alignment.topLeft,
+                                  end: Alignment.bottomRight,
+                                ),
                               ),
-                              child: Icon(
-                                isPlaying
-                                    ? CupertinoIcons.pause_fill
-                                    : CupertinoIcons.play_fill,
-                                color: Colors.black,
-                                size: 26,
+                              child: Center(
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(
+                                      CupertinoIcons.play_rectangle_fill,
+                                      color: AppColors.primaryPurple,
+                                      size: 56,
+                                    ),
+                                    SizedBox(height: 8),
+                                    Text(
+                                      'Video preview unavailable',
+                                      style: TextStyle(
+                                        color: AppColors.textGrey,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
-                          ),
-                          const SizedBox(width: 24),
-                          IconButton(
-                            onPressed: () {
-                              setState(() {
-                                currentPosition =
-                                    (currentPosition + 10).clamp(0, totalDuration);
-                              });
-                            },
-                            icon: const Icon(
-                              CupertinoIcons.goforward_10,
-                              color: Colors.white,
-                              size: 32,
-                            ),
-                          ),
-                        ],
                       ),
-                    ),
+                      const ColoredBox(color: Color(0x66000000)),
+                      Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          // Video Controls Overlay
+                          Center(
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                IconButton(
+                                  onPressed: () {
+                                    setState(() {
+                                      currentPosition = (currentPosition - 10)
+                                          .clamp(0, totalDuration);
+                                    });
+                                  },
+                                  icon: const Icon(
+                                    CupertinoIcons.gobackward_10,
+                                    color: Colors.white,
+                                    size: 32,
+                                  ),
+                                ),
+                                const SizedBox(width: 24),
+                                GestureDetector(
+                                  onTap: () {
+                                    setState(() {
+                                      isPlaying = !isPlaying;
+                                    });
+                                  },
+                                  child: Container(
+                                    padding: const EdgeInsets.all(16),
+                                    decoration: const BoxDecoration(
+                                      color: Colors.white,
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: Icon(
+                                      isPlaying
+                                          ? CupertinoIcons.pause_fill
+                                          : CupertinoIcons.play_fill,
+                                      color: Colors.black,
+                                      size: 26,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 24),
+                                IconButton(
+                                  onPressed: () {
+                                    setState(() {
+                                      currentPosition = (currentPosition + 10)
+                                          .clamp(0, totalDuration);
+                                    });
+                                  },
+                                  icon: const Icon(
+                                    CupertinoIcons.goforward_10,
+                                    color: Colors.white,
+                                    size: 32,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
 
-                    // Bottom Player Controls
-                    Positioned(
-                      left: 16,
-                      right: 16,
-                      bottom: 12,
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Row(
-                            children: [
-                              const Icon(
-                                CupertinoIcons.speaker_2_fill,
-                                color: Colors.white,
-                                size: 16,
-                              ),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: SliderTheme(
-                                  data: SliderThemeData(
-                                    trackHeight: 4,
-                                    thumbShape: const RoundSliderThumbShape(
-                                        enabledThumbRadius: 6),
-                                    overlayShape: const RoundSliderOverlayShape(
-                                        overlayRadius: 10),
-                                    activeTrackColor: const Color(0xFFF59E0B),
-                                    inactiveTrackColor: Colors.white24,
-                                    thumbColor: const Color(0xFFF59E0B),
-                                  ),
-                                  child: Slider(
-                                    value: currentPosition,
-                                    min: 0,
-                                    max: totalDuration,
-                                    onChanged: (val) {
-                                      setState(() {
-                                        currentPosition = val;
-                                      });
-                                    },
-                                  ),
+                          // Bottom Player Controls
+                          Positioned(
+                            left: 16,
+                            right: 16,
+                            bottom: 12,
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Row(
+                                  children: [
+                                    const Icon(
+                                      CupertinoIcons.speaker_2_fill,
+                                      color: Colors.white,
+                                      size: 16,
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Expanded(
+                                      child: SliderTheme(
+                                        data: SliderThemeData(
+                                          trackHeight: 4,
+                                          thumbShape:
+                                              const RoundSliderThumbShape(
+                                                enabledThumbRadius: 6,
+                                              ),
+                                          overlayShape:
+                                              const RoundSliderOverlayShape(
+                                                overlayRadius: 10,
+                                              ),
+                                          activeTrackColor: const Color(
+                                            0xFFF59E0B,
+                                          ),
+                                          inactiveTrackColor: Colors.white24,
+                                          thumbColor: const Color(0xFFF59E0B),
+                                        ),
+                                        child: Slider(
+                                          value: currentPosition,
+                                          min: 0,
+                                          max: totalDuration,
+                                          onChanged: (val) {
+                                            setState(() {
+                                              currentPosition = val;
+                                            });
+                                          },
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Text(
+                                      '${_formatTime(currentPosition)} / ${_formatTime(totalDuration)}',
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    const Icon(
+                                      CupertinoIcons.fullscreen,
+                                      color: Colors.white,
+                                      size: 18,
+                                    ),
+                                  ],
                                 ),
-                              ),
-                              const SizedBox(width: 8),
-                              Text(
-                                '${_formatTime(currentPosition)} / ${_formatTime(totalDuration)}',
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                              const Icon(
-                                CupertinoIcons.fullscreen,
-                                color: Colors.white,
-                                size: 18,
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ],
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
               const SizedBox(height: 20),
@@ -371,7 +421,9 @@ class _VideoLessonScreenState extends State<VideoLessonScreen> {
                         ),
                         Container(
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 10, vertical: 4),
+                            horizontal: 10,
+                            vertical: 4,
+                          ),
                           decoration: BoxDecoration(
                             color: AppColors.surfaceLight,
                             borderRadius: BorderRadius.circular(12),
@@ -419,25 +471,30 @@ class _VideoLessonScreenState extends State<VideoLessonScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Row(
-                            children: const [
-                              Icon(
-                                CupertinoIcons.bookmark_fill,
-                                color: AppColors.primaryPink,
-                                size: 18,
-                              ),
-                              SizedBox(width: 8),
-                              Text(
-                                'Qaydlaringiz',
-                                style: TextStyle(
-                                  color: AppColors.textWhite,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 16,
+                          Expanded(
+                            child: Row(
+                              children: const [
+                                Icon(
+                                  CupertinoIcons.bookmark_fill,
+                                  color: AppColors.primaryPink,
+                                  size: 18,
                                 ),
-                              ),
-                            ],
+                                SizedBox(width: 8),
+                                Expanded(
+                                  child: Text(
+                                    'Qaydlaringiz',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      color: AppColors.textWhite,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 16,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
 
                           // AI Summarize Button
@@ -445,7 +502,9 @@ class _VideoLessonScreenState extends State<VideoLessonScreen> {
                             onTap: _showAiSummarizeDialog,
                             child: Container(
                               padding: const EdgeInsets.symmetric(
-                                  horizontal: 14, vertical: 8),
+                                horizontal: 14,
+                                vertical: 8,
+                              ),
                               decoration: BoxDecoration(
                                 gradient: const LinearGradient(
                                   colors: [
@@ -456,7 +515,7 @@ class _VideoLessonScreenState extends State<VideoLessonScreen> {
                                 borderRadius: BorderRadius.circular(20),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: Colors.purple.withOpacity(0.4),
+                                    color: Colors.purple.withValues(alpha: 0.4),
                                     blurRadius: 10,
                                     offset: const Offset(0, 4),
                                   ),
@@ -497,7 +556,9 @@ class _VideoLessonScreenState extends State<VideoLessonScreen> {
                           hintText:
                               'Dars davomida muhim atamalarni yozib boring...',
                           hintStyle: const TextStyle(
-                              color: AppColors.textMuted, fontSize: 13),
+                            color: AppColors.textMuted,
+                            fontSize: 13,
+                          ),
                           fillColor: AppColors.surface,
                           filled: true,
                           border: OutlineInputBorder(
@@ -543,7 +604,9 @@ class _VideoLessonScreenState extends State<VideoLessonScreen> {
                     },
                     child: Container(
                       margin: const EdgeInsets.symmetric(
-                          horizontal: 20, vertical: 6),
+                        horizontal: 20,
+                        vertical: 6,
+                      ),
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
                         color: isSelected
@@ -553,7 +616,7 @@ class _VideoLessonScreenState extends State<VideoLessonScreen> {
                         border: Border.all(
                           color: isSelected
                               ? AppColors.primaryPurple
-                              : Colors.white.withOpacity(0.06),
+                              : Colors.white.withValues(alpha: 0.06),
                         ),
                       ),
                       child: Row(
@@ -564,10 +627,12 @@ class _VideoLessonScreenState extends State<VideoLessonScreen> {
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
                               color: module.isCompleted
-                                  ? Colors.green.withOpacity(0.2)
+                                  ? Colors.green.withValues(alpha: 0.2)
                                   : isSelected
-                                      ? AppColors.primaryPurple.withOpacity(0.2)
-                                      : Colors.white10,
+                                  ? AppColors.primaryPurple.withValues(
+                                      alpha: 0.2,
+                                    )
+                                  : Colors.white10,
                             ),
                             child: Center(
                               child: module.isCompleted

@@ -26,18 +26,18 @@ class FloatingNavBar extends StatelessWidget {
               color: const Color(0x99121420), // Translucent iOS Dark Glass
               borderRadius: BorderRadius.circular(38),
               border: Border.all(
-                color: Colors.white.withOpacity(0.18),
+                color: Colors.white.withValues(alpha: 0.18),
                 width: 1.2,
               ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.4),
+                  color: Colors.black.withValues(alpha: 0.4),
                   blurRadius: 30,
                   spreadRadius: 2,
                   offset: const Offset(0, 10),
                 ),
                 BoxShadow(
-                  color: const Color(0xFF8B5CF6).withOpacity(0.15),
+                  color: const Color(0xFF8B5CF6).withValues(alpha: 0.15),
                   blurRadius: 20,
                   offset: const Offset(0, 4),
                 ),
@@ -82,7 +82,11 @@ class FloatingNavBar extends StatelessWidget {
   }
 
   Widget _buildNavItem(
-      int index, IconData activeIcon, IconData inactiveIcon, String label) {
+    int index,
+    IconData activeIcon,
+    IconData inactiveIcon,
+    String label,
+  ) {
     final bool isSelected = currentIndex == index;
 
     return GestureDetector(
@@ -95,10 +99,7 @@ class FloatingNavBar extends StatelessWidget {
         decoration: BoxDecoration(
           gradient: isSelected
               ? const LinearGradient(
-                  colors: [
-                    Color(0xFF8B5CF6),
-                    Color(0xFFEC4899),
-                  ],
+                  colors: [Color(0xFF8B5CF6), Color(0xFFEC4899)],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 )
@@ -108,7 +109,7 @@ class FloatingNavBar extends StatelessWidget {
           boxShadow: isSelected
               ? [
                   BoxShadow(
-                    color: const Color(0xFF8B5CF6).withOpacity(0.4),
+                    color: const Color(0xFF8B5CF6).withValues(alpha: 0.4),
                     blurRadius: 14,
                     offset: const Offset(0, 4),
                   ),
@@ -118,7 +119,9 @@ class FloatingNavBar extends StatelessWidget {
         child: Icon(
           isSelected ? activeIcon : inactiveIcon,
           size: 24,
-          color: isSelected ? Colors.white : Colors.white.withOpacity(0.5),
+          color: isSelected
+              ? Colors.white
+              : Colors.white.withValues(alpha: 0.5),
         ),
       ),
     );

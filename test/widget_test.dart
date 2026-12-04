@@ -1,30 +1,40 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:cholpon/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('renders app screens on an iPhone-sized viewport', (
+    WidgetTester tester,
+  ) async {
+    tester.view
+      ..devicePixelRatio = 1
+      ..physicalSize = const Size(430, 932);
+    addTearDown(() {
+      tester.view
+        ..resetPhysicalSize()
+        ..resetDevicePixelRatio();
+    });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    await tester.pumpWidget(const LinguaProApp());
+    await tester.pumpAndSettle();
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    expect(find.text('Bosh Sahifa'), findsOneWidget);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    await tester.tap(find.text('Tibbiyot Nemis Tili (Pflege Deutsch B2)'));
+    await tester.pumpAndSettle();
+    expect(find.byIcon(CupertinoIcons.chevron_left), findsOneWidget);
+    await tester.tap(find.byIcon(CupertinoIcons.chevron_left));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byIcon(CupertinoIcons.book));
+    await tester.pumpAndSettle();
+    expect(find.text('Darsliklar'), findsOneWidget);
+    await tester.tap(find.byIcon(CupertinoIcons.chart_bar));
+    await tester.pumpAndSettle();
+    expect(find.text('Tahlil & Statistika'), findsOneWidget);
+    await tester.tap(find.byIcon(CupertinoIcons.person));
+    await tester.pumpAndSettle();
+    expect(find.text('Foydalanuvchi Profili'), findsOneWidget);
   });
 }

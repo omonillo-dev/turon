@@ -3,10 +3,7 @@ import 'package:flutter/material.dart';
 class IPhone15ProMaxFrame extends StatefulWidget {
   final Widget child;
 
-  const IPhone15ProMaxFrame({
-    super.key,
-    required this.child,
-  });
+  const IPhone15ProMaxFrame({super.key, required this.child});
 
   @override
   State<IPhone15ProMaxFrame> createState() => _IPhone15ProMaxFrameState();
@@ -32,7 +29,7 @@ class _IPhone15ProMaxFrameState extends State<IPhone15ProMaxFrame> {
               height: 980,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: const Color(0xFF8B5CF6).withOpacity(0.12),
+                color: const Color(0xFF8B5CF6).withValues(alpha: 0.12),
               ),
             ),
           ),
@@ -51,13 +48,13 @@ class _IPhone15ProMaxFrameState extends State<IPhone15ProMaxFrame> {
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.8),
+                    color: Colors.black.withValues(alpha: 0.8),
                     blurRadius: 40,
                     spreadRadius: 10,
                     offset: const Offset(0, 20),
                   ),
                   BoxShadow(
-                    color: const Color(0xFF8B5CF6).withOpacity(0.3),
+                    color: const Color(0xFF8B5CF6).withValues(alpha: 0.3),
                     blurRadius: 30,
                     offset: const Offset(0, 8),
                   ),
@@ -68,9 +65,7 @@ class _IPhone15ProMaxFrameState extends State<IPhone15ProMaxFrame> {
                 child: Stack(
                   children: [
                     // Main App Content inside iPhone Screen
-                    Positioned.fill(
-                      child: widget.child,
-                    ),
+                    Positioned.fill(child: widget.child),
 
                     // Top iOS Status Bar & Dynamic Island Overlay
                     Positioned(
@@ -78,77 +73,90 @@ class _IPhone15ProMaxFrameState extends State<IPhone15ProMaxFrame> {
                       left: 0,
                       right: 0,
                       height: 54,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 24),
-                        color: Colors.transparent,
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            // Time 9:41
-                            const Text(
-                              '9:41',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 15,
-                                fontWeight: FontWeight.bold,
-                                fontFamily: 'Roboto',
-                              ),
-                            ),
-
-                            // Dynamic Island Pill
-                            Container(
-                              width: 120,
-                              height: 35,
-                              decoration: BoxDecoration(
-                                color: Colors.black,
-                                borderRadius: BorderRadius.circular(20),
-                                border: Border.all(
-                                  color: Colors.white.withOpacity(0.08),
-                                  width: 1,
+                      child: IgnorePointer(
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 24),
+                          color: Colors.transparent,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              // Time 9:41
+                              const Text(
+                                '9:41',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.bold,
+                                  fontFamily: 'Roboto',
                                 ),
                               ),
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceEvenly,
-                                children: [
-                                  Container(
-                                    width: 10,
-                                    height: 10,
-                                    decoration: const BoxDecoration(
-                                      color: Color(0xFF1C1C1E),
-                                      shape: BoxShape.circle,
-                                    ),
+
+                              // Dynamic Island Pill
+                              Container(
+                                width: 120,
+                                height: 35,
+                                decoration: BoxDecoration(
+                                  color: Colors.black,
+                                  borderRadius: BorderRadius.circular(20),
+                                  border: Border.all(
+                                    color: Colors.white.withValues(alpha: 0.08),
+                                    width: 1,
                                   ),
-                                  Container(
-                                    width: 12,
-                                    height: 12,
-                                    decoration: BoxDecoration(
-                                      color: const Color(0xFF0F172A),
-                                      shape: BoxShape.circle,
-                                      border: Border.all(
-                                        color: Colors.blueAccent.withOpacity(0.4),
-                                        width: 1.5,
+                                ),
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceEvenly,
+                                  children: [
+                                    Container(
+                                      width: 10,
+                                      height: 10,
+                                      decoration: const BoxDecoration(
+                                        color: Color(0xFF1C1C1E),
+                                        shape: BoxShape.circle,
                                       ),
                                     ),
+                                    Container(
+                                      width: 12,
+                                      height: 12,
+                                      decoration: BoxDecoration(
+                                        color: const Color(0xFF0F172A),
+                                        shape: BoxShape.circle,
+                                        border: Border.all(
+                                          color: Colors.blueAccent.withValues(
+                                            alpha: 0.4,
+                                          ),
+                                          width: 1.5,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+
+                              // Status Bar Icons (Signal, Wi-Fi, Battery)
+                              Row(
+                                children: const [
+                                  Icon(
+                                    Icons.signal_cellular_alt_rounded,
+                                    color: Colors.white,
+                                    size: 16,
+                                  ),
+                                  SizedBox(width: 5),
+                                  Icon(
+                                    Icons.wifi_rounded,
+                                    color: Colors.white,
+                                    size: 16,
+                                  ),
+                                  SizedBox(width: 5),
+                                  Icon(
+                                    Icons.battery_full_rounded,
+                                    color: Colors.white,
+                                    size: 18,
                                   ),
                                 ],
                               ),
-                            ),
-
-                            // Status Bar Icons (Signal, Wi-Fi, Battery)
-                            Row(
-                              children: const [
-                                Icon(Icons.signal_cellular_alt_rounded,
-                                    color: Colors.white, size: 16),
-                                SizedBox(width: 5),
-                                Icon(Icons.wifi_rounded,
-                                    color: Colors.white, size: 16),
-                                SizedBox(width: 5),
-                                Icon(Icons.battery_full_rounded,
-                                    color: Colors.white, size: 18),
-                              ],
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
                     ),
@@ -158,13 +166,15 @@ class _IPhone15ProMaxFrameState extends State<IPhone15ProMaxFrame> {
                       bottom: 8,
                       left: 0,
                       right: 0,
-                      child: Center(
-                        child: Container(
-                          width: 135,
-                          height: 5,
-                          decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.8),
-                            borderRadius: BorderRadius.circular(10),
+                      child: IgnorePointer(
+                        child: Center(
+                          child: Container(
+                            width: 135,
+                            height: 5,
+                            decoration: BoxDecoration(
+                              color: Colors.white.withValues(alpha: 0.8),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
                           ),
                         ),
                       ),
@@ -190,8 +200,10 @@ class _IPhone15ProMaxFrameState extends State<IPhone15ProMaxFrame> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFF1E2132),
                 foregroundColor: Colors.white,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 10,
+                ),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(20),
                 ),

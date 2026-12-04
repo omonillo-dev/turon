@@ -39,27 +39,38 @@ class AnalyticsScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Row(
-                          children: const [
-                            Text('🇩🇪', style: TextStyle(fontSize: 24)),
-                            SizedBox(width: 10),
-                            Text(
-                              'Deutsch B2 Pflege',
-                              style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.bold,
-                                color: AppColors.textWhite,
+                        Expanded(
+                          child: Row(
+                            children: [
+                              const Text(
+                                '🇩🇪',
+                                style: TextStyle(fontSize: 24),
                               ),
-                            ),
-                          ],
+                              const SizedBox(width: 10),
+                              const Expanded(
+                                child: Text(
+                                  'Deutsch B2 Pflege',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.bold,
+                                    color: AppColors.textWhite,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
+                        const SizedBox(width: 8),
                         Container(
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 12, vertical: 6),
+                            horizontal: 12,
+                            vertical: 6,
+                          ),
                           decoration: BoxDecoration(
-                            color: Colors.green.withOpacity(0.2),
+                            color: Colors.green.withValues(alpha: 0.2),
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(color: Colors.greenAccent),
                           ),
@@ -78,13 +89,22 @@ class AnalyticsScreen extends StatelessWidget {
 
                     // Skill Progress Breakdown
                     _buildSkillProgress(
-                        'Tibbiy Lug\'at (Leksika)', 0.85, Colors.purpleAccent),
+                      'Tibbiy Lug\'at (Leksika)',
+                      0.85,
+                      Colors.purpleAccent,
+                    ),
                     const SizedBox(height: 12),
                     _buildSkillProgress(
-                        'Video Muloqot & Tinglash', 0.72, Colors.cyanAccent),
+                      'Video Muloqot & Tinglash',
+                      0.72,
+                      Colors.cyanAccent,
+                    ),
                     const SizedBox(height: 12),
                     _buildSkillProgress(
-                        'Grammatika & Hujjatlashtirish', 0.65, Colors.amberAccent),
+                      'Grammatika & Hujjatlashtirish',
+                      0.65,
+                      Colors.amberAccent,
+                    ),
                   ],
                 ),
               ),
@@ -180,15 +200,16 @@ class AnalyticsScreen extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
-              title,
-              style: const TextStyle(
-                color: AppColors.textGrey,
-                fontSize: 13,
+            Expanded(
+              child: Text(
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(color: AppColors.textGrey, fontSize: 13),
               ),
             ),
+            const SizedBox(width: 8),
             Text(
               '${(progress * 100).toInt()}%',
               style: TextStyle(

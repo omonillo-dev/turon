@@ -8,10 +8,7 @@ import '../widgets/glass_card.dart';
 class CoursesScreen extends StatefulWidget {
   final Function(CourseModel) onSelectCourse;
 
-  const CoursesScreen({
-    super.key,
-    required this.onSelectCourse,
-  });
+  const CoursesScreen({super.key, required this.onSelectCourse});
 
   @override
   State<CoursesScreen> createState() => _CoursesScreenState();
@@ -25,12 +22,12 @@ class _CoursesScreenState extends State<CoursesScreen> {
   @override
   Widget build(BuildContext context) {
     final filteredCourses = MockData.sampleCourses.where((course) {
-      final matchesSearch = course.title
-              .toLowerCase()
-              .contains(searchQuery.toLowerCase()) ||
+      final matchesSearch =
+          course.title.toLowerCase().contains(searchQuery.toLowerCase()) ||
           course.description.toLowerCase().contains(searchQuery.toLowerCase());
 
-      final matchesProfession = selectedProfession == Profession.all ||
+      final matchesProfession =
+          selectedProfession == Profession.all ||
           course.profession == selectedProfession;
 
       final matchesCountry =
@@ -69,7 +66,7 @@ class _CoursesScreenState extends State<CoursesScreen> {
                           color: AppColors.surfaceLight,
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: Colors.white.withOpacity(0.1),
+                            color: Colors.white.withValues(alpha: 0.1),
                           ),
                         ),
                         child: const Icon(
@@ -85,7 +82,7 @@ class _CoursesScreenState extends State<CoursesScreen> {
                           color: AppColors.surfaceLight,
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: Colors.white.withOpacity(0.1),
+                            color: Colors.white.withValues(alpha: 0.1),
                           ),
                         ),
                         child: const Icon(
@@ -107,7 +104,7 @@ class _CoursesScreenState extends State<CoursesScreen> {
                   color: AppColors.surface,
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
-                    color: Colors.white.withOpacity(0.08),
+                    color: Colors.white.withValues(alpha: 0.08),
                   ),
                 ),
                 child: TextField(
@@ -118,10 +115,16 @@ class _CoursesScreenState extends State<CoursesScreen> {
                     });
                   },
                   decoration: const InputDecoration(
-                    icon: Icon(CupertinoIcons.search, color: AppColors.textGrey, size: 20),
+                    icon: Icon(
+                      CupertinoIcons.search,
+                      color: AppColors.textGrey,
+                      size: 20,
+                    ),
                     hintText: 'Kasb, til yoki davlat bo\'yicha qidiruv...',
-                    hintStyle:
-                        TextStyle(color: AppColors.textMuted, fontSize: 14),
+                    hintStyle: TextStyle(
+                      color: AppColors.textMuted,
+                      fontSize: 14,
+                    ),
                     border: InputBorder.none,
                   ),
                 ),
@@ -138,8 +141,7 @@ class _CoursesScreenState extends State<CoursesScreen> {
                     _buildProfessionChip('🩺 Tibbiyot', Profession.healthcare),
                     _buildProfessionChip('💻 IT & Dasturlash', Profession.it),
                     _buildProfessionChip('💼 Biznes', Profession.business),
-                    _buildProfessionChip(
-                        '🏨 Servis', Profession.hospitality),
+                    _buildProfessionChip('🏨 Servis', Profession.hospitality),
                   ],
                 ),
               ),
@@ -168,16 +170,13 @@ class _CoursesScreenState extends State<CoursesScreen> {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(24),
                   gradient: const LinearGradient(
-                    colors: [
-                      Color(0xFF4C1D95),
-                      Color(0xFF7C3AED),
-                    ],
+                    colors: [Color(0xFF4C1D95), Color(0xFF7C3AED)],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.purple.withOpacity(0.3),
+                      color: Colors.purple.withValues(alpha: 0.3),
                       blurRadius: 16,
                       offset: const Offset(0, 6),
                     ),
@@ -201,7 +200,7 @@ class _CoursesScreenState extends State<CoursesScreen> {
                           Text(
                             'Xalqaro sertifikatlar va AI Konspekt imkoniyati',
                             style: TextStyle(
-                              color: Colors.white.withOpacity(0.85),
+                              color: Colors.white.withValues(alpha: 0.85),
                               fontSize: 12,
                             ),
                           ),
@@ -215,7 +214,9 @@ class _CoursesScreenState extends State<CoursesScreen> {
                                 borderRadius: BorderRadius.circular(20),
                               ),
                               padding: const EdgeInsets.symmetric(
-                                  horizontal: 18, vertical: 10),
+                                horizontal: 18,
+                                vertical: 10,
+                              ),
                             ),
                             child: const Text(
                               'Azo bo\'lish',
@@ -229,10 +230,7 @@ class _CoursesScreenState extends State<CoursesScreen> {
                       ),
                     ),
                     const SizedBox(width: 10),
-                    const Text(
-                      '🏆',
-                      style: TextStyle(fontSize: 52),
-                    ),
+                    const Text('🏆', style: TextStyle(fontSize: 52)),
                   ],
                 ),
               ),
@@ -240,14 +238,17 @@ class _CoursesScreenState extends State<CoursesScreen> {
 
               // Section Title
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    'Tavsiya Etilgan Kurslar (${filteredCourses.length})',
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.textWhite,
+                  Expanded(
+                    child: Text(
+                      'Tavsiya Etilgan Kurslar (${filteredCourses.length})',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.textWhite,
+                      ),
                     ),
                   ),
                 ],
@@ -304,7 +305,7 @@ class _CoursesScreenState extends State<CoursesScreen> {
           border: Border.all(
             color: isSelected
                 ? AppColors.primaryPurple
-                : Colors.white.withOpacity(0.1),
+                : Colors.white.withValues(alpha: 0.1),
           ),
         ),
         child: Text(
@@ -332,13 +333,13 @@ class _CoursesScreenState extends State<CoursesScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
           color: isSelected
-              ? AppColors.primaryPink.withOpacity(0.25)
+              ? AppColors.primaryPink.withValues(alpha: 0.25)
               : AppColors.surfaceLight,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: isSelected
                 ? AppColors.primaryPink
-                : Colors.white.withOpacity(0.06),
+                : Colors.white.withValues(alpha: 0.06),
           ),
         ),
         child: Text(

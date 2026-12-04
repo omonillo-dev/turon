@@ -74,17 +74,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: AppColors.primaryPurple.withOpacity(0.4),
+                            color: AppColors.primaryPurple.withValues(
+                              alpha: 0.4,
+                            ),
                             blurRadius: 12,
                             offset: const Offset(0, 4),
                           ),
                         ],
                       ),
                       child: const Center(
-                        child: Text(
-                          '👨‍⚕️',
-                          style: TextStyle(fontSize: 32),
-                        ),
+                        child: Text('👨‍⚕️', style: TextStyle(fontSize: 32)),
                       ),
                     ),
                     const SizedBox(width: 16),
@@ -113,8 +112,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                     IconButton(
                       onPressed: () {},
-                      icon: const Icon(CupertinoIcons.pencil,
-                          color: AppColors.primaryPurple, size: 20),
+                      icon: const Icon(
+                        CupertinoIcons.pencil,
+                        color: AppColors.primaryPurple,
+                        size: 20,
+                      ),
                     ),
                   ],
                 ),
@@ -240,13 +242,25 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
               // Settings List Items
               _buildSettingTile(
-                  CupertinoIcons.arrow_down_square, 'Oflayn Video Darslar', '3.4 GB'),
+                CupertinoIcons.arrow_down_square,
+                'Oflayn Video Darslar',
+                '3.4 GB',
+              ),
               _buildSettingTile(
-                  CupertinoIcons.bell, 'Kunlik Eslatmalar', 'Har kuni 20:00'),
+                CupertinoIcons.bell,
+                'Kunlik Eslatmalar',
+                'Har kuni 20:00',
+              ),
               _buildSettingTile(
-                  CupertinoIcons.star, 'Sertifikatlarni Yuklab Olish', '2 ta'),
+                CupertinoIcons.star,
+                'Sertifikatlarni Yuklab Olish',
+                '2 ta',
+              ),
               _buildSettingTile(
-                  CupertinoIcons.question_circle, 'Yordam va Qo\'llab-quvvatlash', ''),
+                CupertinoIcons.question_circle,
+                'Yordam va Qo\'llab-quvvatlash',
+                '',
+              ),
 
               const SizedBox(height: 100), // Space for floating nav bar
             ],
@@ -262,7 +276,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: Colors.white.withOpacity(0.06)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
       ),
       child: ListTile(
         leading: Icon(icon, color: AppColors.primaryPurple, size: 20),
@@ -282,7 +296,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
               style: const TextStyle(color: AppColors.textMuted, fontSize: 13),
             ),
             const SizedBox(width: 6),
-            const Icon(CupertinoIcons.chevron_right, color: AppColors.textMuted, size: 16),
+            const Icon(
+              CupertinoIcons.chevron_right,
+              color: AppColors.textMuted,
+              size: 16,
+            ),
           ],
         ),
       ),

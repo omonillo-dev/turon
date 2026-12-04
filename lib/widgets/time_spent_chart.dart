@@ -7,10 +7,7 @@ import 'glass_card.dart';
 class TimeSpentChartWidget extends StatefulWidget {
   final UserStats stats;
 
-  const TimeSpentChartWidget({
-    super.key,
-    required this.stats,
-  });
+  const TimeSpentChartWidget({super.key, required this.stats});
 
   @override
   State<TimeSpentChartWidget> createState() => _TimeSpentChartWidgetState();
@@ -32,24 +29,30 @@ class _TimeSpentChartWidgetState extends State<TimeSpentChartWidget> {
         children: [
           // Header Row with Title and Dropdown Filter
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
-                'Vaqt Sarfi',
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.textWhite,
+              const Expanded(
+                child: Text(
+                  'Vaqt Sarfi',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.textWhite,
+                  ),
                 ),
               ),
+              const SizedBox(width: 8),
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   color: AppColors.surfaceLight,
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
-                    color: Colors.white.withOpacity(0.1),
+                    color: Colors.white.withValues(alpha: 0.1),
                   ),
                 ),
                 child: DropdownButtonHideUnderline(
@@ -76,11 +79,12 @@ class _TimeSpentChartWidgetState extends State<TimeSpentChartWidget> {
                     },
                     items: <String>['Ushbu oy', 'Shu hafta', 'Shu yil']
                         .map<DropdownMenuItem<String>>((String value) {
-                      return DropdownMenuItem<String>(
-                        value: value,
-                        child: Text(value),
-                      );
-                    }).toList(),
+                          return DropdownMenuItem<String>(
+                            value: value,
+                            child: Text(value),
+                          );
+                        })
+                        .toList(),
                   ),
                 ),
               ),
@@ -130,10 +134,11 @@ class _TimeSpentChartWidgetState extends State<TimeSpentChartWidget> {
           const SizedBox(height: 18),
 
           // Legend Row
-          Row(
+          Wrap(
+            spacing: 16,
+            runSpacing: 8,
             children: [
               _buildLegendItem(const Color(0xFFEC4899), 'Nazariya & Lug\'at'),
-              const SizedBox(width: 20),
               _buildLegendItem(const Color(0xFF38BDF8), 'Video & Amaliyot'),
             ],
           ),
@@ -143,13 +148,25 @@ class _TimeSpentChartWidgetState extends State<TimeSpentChartWidget> {
 
           // Summary Stats Row (420h Total, 180h Practice, 240h Theory)
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              _buildStatColumn('${widget.stats.totalHours}soat', 'Jami Vaqt'),
-              _buildStatColumn(
-                  '${widget.stats.practiceHours}soat', 'Amaliyot'),
-              _buildStatColumn(
-                  '${widget.stats.theoryHours}soat', 'Nazariya'),
+              Expanded(
+                child: _buildStatColumn(
+                  '${widget.stats.totalHours}soat',
+                  'Jami Vaqt',
+                ),
+              ),
+              Expanded(
+                child: _buildStatColumn(
+                  '${widget.stats.practiceHours}soat',
+                  'Amaliyot',
+                ),
+              ),
+              Expanded(
+                child: _buildStatColumn(
+                  '${widget.stats.theoryHours}soat',
+                  'Nazariya',
+                ),
+              ),
             ],
           ),
         ],
@@ -187,6 +204,8 @@ class _TimeSpentChartWidgetState extends State<TimeSpentChartWidget> {
       children: [
         Text(
           value,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
           style: const TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.bold,
@@ -196,10 +215,9 @@ class _TimeSpentChartWidgetState extends State<TimeSpentChartWidget> {
         const SizedBox(height: 2),
         Text(
           label,
-          style: const TextStyle(
-            fontSize: 12,
-            color: AppColors.textMuted,
-          ),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(fontSize: 12, color: AppColors.textMuted),
         ),
       ],
     );
