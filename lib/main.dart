@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'models/course.dart';
 import 'screens/analytics_screen.dart';
 import 'screens/courses_screen.dart';
