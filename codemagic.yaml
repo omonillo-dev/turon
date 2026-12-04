@@ -54,3 +54,34 @@ workflows:
         auth: integration
         submit_to_testflight: true
         submit_to_app_store: false
+
+  ios_sideload:
+    name: Unsigned IPA for Sideloadly
+    max_build_duration: 120
+    instance_type: mac_mini_m2
+    environment:
+      flutter: stable
+      xcode: latest
+    scripts:
+      - name: Get Flutter packages
+        script: flutter pub get
+      - name: Install CocoaPods dependencies
+        script: find . -name "Podfile" -execdir pod install \;
+      - name: Build unsigned iOS app
+        script: flutter build ios --release --no-codesign
+      - name: Package unsigned IPA
+        script: |
+          set -e
+          APP_PATH="build/ios/iphoneos/Runner.app"
+          IPA_DIR="build/ios/ipa"
+          IPA_PATH="$IPA_DIR/cholpon-unsigned.ipa"
+          if [ ! -d "$APP_PATH" ]; then
+            echo "Expected iOS app bundle at $APP_PATH" >&2
+            exit 1
+          fi
+          mkdir -p "$IPA_DIR/Payload"
+          ditto "$APP_PATH" "$IPA_DIR/Payload/Runner.app"
+          (cd "$IPA_DIR" && ditto -c -k --sequesterRsrc --keepParent Payload "cholpon-unsigned.ipa")
+          unzip -Z1 "$IPA_PATH" | grep -q '^Payload/Runner\.app/'
+    artifacts:
+      - build/ios/ipa/*.ipa
